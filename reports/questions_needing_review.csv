@@ -1,0 +1,2025 @@
+﻿set_code,question_number,source_mark,question,source_selected_option,source_feedback,missing_media,review_note
+L06,44,,"The SystemVerilog module below was simulated, producing the timing diagram shown. Which testbench stimulus produced it? The diagram shows the module's outputs; the inputs are not drawn, so work out what each stimulus would make the outputs do.
+
+
+module dut(input  logic a, b, c,
+                     output logic y);
+  assign y = ~a & ~b & ~c |
+              a & ~b & ~c |
+              a & ~b &  c;
+endmodule","A. a = 0;
+b = 0;
+c = 0;
+#15;
+#20 a = 1;  b = 0;  c = 1;
+#20 a = 1;  b = 0;  c = 0;
+#20 a = 1;  b = 0;  c = 1;
+#20 a = 1;  b = 1;  c = 0;
+#20 a = 1;  b = 0;  c = 1;
+#20 a = 1;  b = 0;  c = 0;
+#20 a = 1;  b = 1;  c = 1;
+#20 a = 1;  b = 1;  c = 1;
+#20 a = 1;  b = 1;  c = 1;
+#20 a = 1;  b = 0;  c = 1;","With this stimulus, y would be 1 at 125 ns, but the diagram shows 0.",True,Requires missing timing diagram/plot from source document; excluded from practice until the visual is supplied.
+L06,45,,"The SystemVerilog module below was simulated, producing the timing diagram shown. Which testbench stimulus produced it? The diagram shows the module's outputs; the inputs are not drawn, so work out what each stimulus would make the outputs do.
+
+
+module dut(input  logic a, b, c,
+                     output logic y);
+  assign y = ~a & ~b & ~c |
+              a & ~b & ~c |
+              a & ~b &  c;
+endmodule","E. a = 0;
+b = 0;
+c = 0;
+#15;
+#20 a = 1;  b = 0;  c = 0;
+#20 a = 1;  b = 0;  c = 0;
+#20 a = 1;  b = 0;  c = 0;
+#20 a = 1;  b = 1;  c = 1;
+#20 a = 1;  b = 1;  c = 1;
+#20 a = 1;  b = 1;  c = 0;
+#20 a = 1;  b = 1;  c = 0;
+#20 a = 1;  b = 1;  c = 1;
+#20 a = 1;  b = 0;  c = 1;
+#20 a = 1;  b = 0;  c = 0;","With this stimulus, y would be 1 at 205 ns, but the diagram shows 0.",True,Requires missing timing diagram/plot from source document; excluded from practice until the visual is supplied.
+L06,46,,"The SystemVerilog module below was simulated, producing the timing diagram shown. Which testbench stimulus produced it? The diagram shows the module's outputs; the inputs are not drawn, so work out what each stimulus would make the outputs do.
+
+
+module dut (
+  input  logic [1:0] sel,
+  input  logic [3:0] d0, d1, d2, d3,
+  output logic [3:0] y
+);
+  assign y = (sel == 2'b00) ? d0 :
+             (sel == 2'b01) ? d1 :
+             (sel == 2'b10) ? d2 : d3;
+endmodule","B. sel = 0;
+d0 = 0;
+d1 = 0;
+d2 = 0;
+d3 = 0;
+#15;
+#20 sel = 3;  d0 = 15;  d1 = 4;  d2 = 12;  d3 = 2;
+#20 sel = 3;  d0 = 15;  d1 = 4;  d2 = 12;  d3 = 2;
+#20 sel = 3;  d0 = 15;  d1 = 4;  d2 = 12;  d3 = 2;
+#20 sel = 3;  d0 = 4;  d1 = 1;  d2 = 8;  d3 = 10;
+#20 sel = 3;  d0 = 4;  d1 = 1;  d2 = 8;  d3 = 10;
+#20 sel = 1;  d0 = 4;  d1 = 1;  d2 = 8;  d3 = 10;
+#20 sel = 1;  d0 = 2;  d1 = 9;  d2 = 8;  d3 = 5;
+#20 sel = 1;  d0 = 2;  d1 = 9;  d2 = 8;  d3 = 5;
+#20 sel = 1;  d0 = 2;  d1 = 9;  d2 = 8;  d3 = 5;
+#20 sel = 3;  d0 = 12;  d1 = 1;  d2 = 7;  d3 = 14;","With this stimulus, y would be 1 at 145 ns, but the diagram shows 10 (0xA).",True,Requires missing timing diagram/plot from source document; excluded from practice until the visual is supplied.
+L06,47,,"The SystemVerilog module below was simulated, producing the timing diagram shown. Which testbench stimulus produced it? The diagram shows the module's outputs; the inputs are not drawn, so work out what each stimulus would make the outputs do.
+
+
+module dut (
+  input  logic [1:0] sel,
+  input  logic [3:0] d0, d1, d2, d3,
+  output logic [3:0] y
+);
+  assign y = (sel == 2'b00) ? d0 :
+             (sel == 2'b01) ? d1 :
+             (sel == 2'b10) ? d2 : d3;
+endmodule","C. sel = 0;
+d0 = 0;
+d1 = 0;
+d2 = 0;
+d3 = 0;
+#15;
+#20 sel = 0;  d0 = 4;  d1 = 7;  d2 = 14;  d3 = 5;
+#20 sel = 0;  d0 = 4;  d1 = 7;  d2 = 14;  d3 = 5;
+#20 sel = 0;  d0 = 4;  d1 = 7;  d2 = 14;  d3 = 5;
+#20 sel = 0;  d0 = 9;  d1 = 0;  d2 = 11;  d3 = 0;
+#20 sel = 0;  d0 = 9;  d1 = 0;  d2 = 11;  d3 = 0;
+#20 sel = 0;  d0 = 9;  d1 = 0;  d2 = 11;  d3 = 0;
+#20 sel = 0;  d0 = 6;  d1 = 11;  d2 = 1;  d3 = 14;
+#20 sel = 0;  d0 = 6;  d1 = 11;  d2 = 1;  d3 = 14;
+#20 sel = 3;  d0 = 6;  d1 = 11;  d2 = 1;  d3 = 14;
+#20 sel = 0;  d0 = 8;  d1 = 8;  d2 = 3;  d3 = 8;","With this stimulus, y would be 14 (0xE) at 205 ns, but the diagram shows 6.",True,Requires missing timing diagram/plot from source document; excluded from practice until the visual is supplied.
+L06,48,1,"The SystemVerilog module below was simulated, producing the timing diagram shown. Which testbench stimulus produced it? The diagram shows the module's outputs; the inputs are not drawn, so work out what each stimulus would make the outputs do.
+
+
+module dut (
+  input  logic [3:0] a, b,
+  output logic       gt, eq, lt
+);
+  assign gt = (a > b);
+  assign eq = (a == b);
+  assign lt = (a < b);
+endmodule","B. a = 0;
+b = 0;
+#15;
+#20 a = 12;  b = 15;
+#20 a = 12;  b = 15;
+#20 a = 12;  b = 15;
+#20 a = 12;  b = 4;
+#20 a = 12;  b = 4;
+#20 a = 12;  b = 4;
+#20 a = 4;  b = 2;
+#20 a = 4;  b = 2;
+#20 a = 4;  b = 2;
+#20 a = 5;  b = 12;","Correct: This is the stimulus that produces the diagram. It sets a to 0, 12, 12, 12, 12, 12, 12, 4, 4, 4, 5, one step per line. Traced through the module, it gives exactly the output rows drawn: for example, lt changes to 1 at 215 ns. Each of the other stimuli makes the diagram different somewhere, in what an output does.",True,"Source awarded full credit to the selected answer, but this question requires its missing timing diagram/plot; excluded from practice until the visual is supplied."
+L06,49,,"The SystemVerilog module below was simulated, producing the timing diagram shown. Which testbench stimulus produced it? The diagram shows the module's outputs; the inputs are not drawn, so work out what each stimulus would make the outputs do.
+
+
+module dut (
+  input  logic [3:0] a, b,
+  output logic       gt, eq, lt
+);
+  assign gt = (a > b);
+  assign eq = (a == b);
+  assign lt = (a < b);
+endmodule","B. a = 0;
+b = 0;
+#15;
+#20 a = 0;  b = 4;
+#20 a = 0;  b = 4;
+#20 a = 2;  b = 4;
+#20 a = 2;  b = 9;
+#20 a = 2;  b = 9;
+#20 a = 2;  b = 9;
+#20 a = 2;  b = 6;
+#20 a = 2;  b = 6;
+#20 a = 13;  b = 6;
+#20 a = 0;  b = 8;","With this stimulus, lt would be 1 at 215 ns, but the diagram shows 0.",True,Requires missing timing diagram/plot from source document; excluded from practice until the visual is supplied.
+L06,50,1,"The SystemVerilog module below was simulated, producing the timing diagram shown. Which testbench stimulus produced it? The diagram shows the module's outputs; the inputs are not drawn, so work out what each stimulus would make the outputs do.
+
+
+module dut (
+  input  logic [3:0] d,
+  output logic       even_parity,
+  output logic       majority
+);
+  assign even_parity = ~^d;
+  assign majority    = (d[0] & d[1]) | (d[0] & d[2]) | (d[0] & d[3]) |
+                       (d[1] & d[2]) | (d[1] & d[3]) | (d[2] & d[3]);
+endmodule","A. d = 0;
+#15;
+#20 d = 0;
+#20 d = 0;
+#20 d = 0;
+#20 d = 2;
+#20 d = 2;
+#20 d = 2;
+#20 d = 2;
+#20 d = 2;
+#20 d = 2;
+#20 d = 13;","Correct: This is the stimulus that produces the diagram. It sets d to 0, 0, 0, 0, 2, 2, 2, 2, 2, 2, 13, one step per line. Traced through the module, it gives exactly the output rows drawn: for example, majority changes to 1 at 215 ns, which none of the other stimuli does. Each of the other stimuli makes the diagram different somewhere, in what an output does.",True,"Source awarded full credit to the selected answer, but this question requires its missing timing diagram/plot; excluded from practice until the visual is supplied."
+L06,51,,"The SystemVerilog module below was simulated, producing the timing diagram shown. Which testbench stimulus produced it? The diagram shows the module's outputs; the inputs are not drawn, so work out what each stimulus would make the outputs do.
+
+
+module dut (
+  input  logic [3:0] d,
+  output logic       even_parity,
+  output logic       majority
+);
+  assign even_parity = ~^d;
+  assign majority    = (d[0] & d[1]) | (d[0] & d[2]) | (d[0] & d[3]) |
+                       (d[1] & d[2]) | (d[1] & d[3]) | (d[2] & d[3]);
+endmodule","A. d = 0;
+#15;
+#20 d = 15;
+#20 d = 0;
+#20 d = 0;
+#20 d = 0;
+#20 d = 11;
+#20 d = 11;
+#20 d = 11;
+#20 d = 6;
+#20 d = 6;
+#20 d = 6;","With this stimulus, majority would be 0 at 85 ns, but the diagram shows 1.",True,Requires missing timing diagram/plot from source document; excluded from practice until the visual is supplied.
+L06,52,,"The SystemVerilog module below was simulated, producing the timing diagram shown. Which testbench stimulus produced it? The diagram shows the module's outputs; the inputs are not drawn, so work out what each stimulus would make the outputs do.
+
+
+module dut (
+  input  logic       en,
+  input  logic [1:0] sel,
+  output logic [3:0] y
+);
+  assign y = en ? (4'b0001 << sel) : 4'b0000;
+endmodule","A. en = 0;
+sel = 0;
+#15;
+#20 en = 1;  sel = 1;
+#20 en = 1;  sel = 1;
+#20 en = 1;  sel = 1;
+#20 en = 1;  sel = 0;
+#20 en = 1;  sel = 0;
+#20 en = 1;  sel = 0;
+#20 en = 1;  sel = 2;
+#20 en = 1;  sel = 2;
+#20 en = 1;  sel = 2;
+#20 en = 1;  sel = 0;","With this stimulus, y would be 1 at 125 ns, but the diagram shows 0.",True,Requires missing timing diagram/plot from source document; excluded from practice until the visual is supplied.
+L06,53,,"The SystemVerilog module below was simulated, producing the timing diagram shown. Which testbench stimulus produced it? The diagram shows the module's outputs; the inputs are not drawn, so work out what each stimulus would make the outputs do.
+
+
+module dut (
+  input  logic       en,
+  input  logic [1:0] sel,
+  output logic [3:0] y
+);
+  assign y = en ? (4'b0001 << sel) : 4'b0000;
+endmodule","A. en = 0;
+sel = 0;
+#15;
+#20 en = 1;  sel = 1;
+#20 en = 0;  sel = 1;
+#20 en = 1;  sel = 1;
+#20 en = 0;  sel = 0;
+#20 en = 1;  sel = 0;
+#20 en = 1;  sel = 0;
+#20 en = 0;  sel = 2;
+#20 en = 0;  sel = 2;
+#20 en = 0;  sel = 2;
+#20 en = 1;  sel = 2;","With this stimulus, y would be 2 at 85 ns, but the diagram shows 0.",True,Requires missing timing diagram/plot from source document; excluded from practice until the visual is supplied.
+L07a,65,1,"The SystemVerilog module below was simulated, producing the timing diagram shown. Which testbench stimulus produced it? The diagram shows the clock and the module's outputs; the other inputs are not drawn, so work out what each stimulus would make the outputs do.
+
+
+module dut(
+  input  logic       clk,
+  input  logic [3:0] d,
+  output logic [3:0] y
+);
+  always_ff@(posedge clk)
+    y <= d;
+endmodule","C. d = 0;
+#15;
+#20 d = 12;
+#20 d = 12;
+#20 d = 12;
+#20 d = 12;
+#20 d = 12;
+#20 d = 12;
+#20 d = 4;
+#20 d = 4;
+#20 d = 4;
+#20 d = 5;","Correct: This is the stimulus that produces the diagram. It sets d to 0, 12, 12, 12, 12, 12, 12, 4, 4, 4, 5, one step per line. Traced through the module, it gives exactly the output rows drawn: for example, y changes to 5 at 230 ns, which none of the other stimuli does. Each of the other stimuli makes the diagram different somewhere, in what an output does.",True,"Source awarded full credit to the selected answer, but this question requires its missing timing diagram/plot; excluded from practice until the visual is supplied."
+L07a,66,1,"The SystemVerilog module below was simulated, producing the timing diagram shown. Which testbench stimulus produced it? The diagram shows the clock and the module's outputs; the other inputs are not drawn, so work out what each stimulus would make the outputs do.
+
+
+module dut(
+  input  logic       clk,
+  input  logic [3:0] d,
+  output logic [3:0] y
+);
+  always_ff@(posedge clk)
+    y <= d;
+endmodule","D. d = 0;
+#15;
+#20 d = 0;
+#20 d = 0;
+#20 d = 0;
+#20 d = 2;
+#20 d = 2;
+#20 d = 2;
+#20 d = 2;
+#20 d = 2;
+#20 d = 2;
+#20 d = 13;","Correct: This is the stimulus that produces the diagram. It sets d to 0, 0, 0, 0, 2, 2, 2, 2, 2, 2, 13, one step per line. Traced through the module, it gives exactly the output rows drawn: for example, y changes to 13 (0xD) at 230 ns, which none of the other stimuli does. Each of the other stimuli makes the diagram different somewhere, in what an output does.",True,"Source awarded full credit to the selected answer, but this question requires its missing timing diagram/plot; excluded from practice until the visual is supplied."
+L07a,67,1,"The SystemVerilog module below was simulated, producing the timing diagram shown. Which testbench stimulus produced it? The diagram shows the clock, reset and the module's outputs; the other inputs are not drawn, so work out what each stimulus would make the outputs do.
+
+
+module dut(
+  input  logic       clk,reset,
+  input  logic [3:0] d,
+  output logic [3:0] q
+);
+  always_ff@(posedge clk, posedge reset)
+    if (reset)
+      q <= 4'b0;
+    else
+      q <= d;
+endmodule","B. reset = 1;
+d = 0;
+#15;
+#40 reset = 0;
+#20 d = 12;
+#20 d = 12;
+#20 d = 12;
+#20 d = 12;
+#20 d = 12;
+#20 d = 12;
+#20 d = 4;
+#20 d = 4;
+#20 d = 4;
+#20 d = 5;","Correct: This is the stimulus that produces the diagram. Starting from d = 0, it releases reset at 55 ns and then sets d to 12, 12, 12, 12, 12, 12, 4, 4, 4, 5, one step per line. Traced through the module, it gives exactly the output rows drawn: for example, q changes to 4 at 210 ns. Each of the other stimuli makes the diagram different somewhere, either in when reset is released or in what an output does.",True,"Source awarded full credit to the selected answer, but this question requires its missing timing diagram/plot; excluded from practice until the visual is supplied."
+L07a,68,1,"The SystemVerilog module below was simulated, producing the timing diagram shown. Which testbench stimulus produced it? The diagram shows the clock, reset and the module's outputs; the other inputs are not drawn, so work out what each stimulus would make the outputs do.
+
+
+module dut(
+  input  logic       clk,reset,
+  input  logic [3:0] d,
+  output logic [3:0] q
+);
+  always_ff@(posedge clk, posedge reset)
+    if (reset)
+      q <= 4'b0;
+    else
+      q <= d;
+endmodule","A. reset = 1;
+d = 0;
+#15;
+#40 reset = 0;
+#20 d = 0;
+#20 d = 0;
+#20 d = 0;
+#20 d = 2;
+#20 d = 2;
+#20 d = 2;
+#20 d = 2;
+#20 d = 2;
+#20 d = 2;
+#20 d = 13;","Correct: This is the stimulus that produces the diagram. Starting from d = 0, it releases reset at 55 ns and then sets d to 0, 0, 0, 2, 2, 2, 2, 2, 2, 13, one step per line. Traced through the module, it gives exactly the output rows drawn: for example, q changes to 2 at 150 ns. Each of the other stimuli makes the diagram different somewhere, either in when reset is released or in what an output does.",True,"Source awarded full credit to the selected answer, but this question requires its missing timing diagram/plot; excluded from practice until the visual is supplied."
+L07a,69,,"The SystemVerilog module below was simulated, producing the timing diagram shown. Which testbench stimulus produced it? The diagram shows the clock, reset and the module's outputs; the other inputs are not drawn, so work out what each stimulus would make the outputs do.
+
+
+module dut(
+  input  logic       clk,reset,en,
+  input  logic [3:0] d,
+  output logic [3:0] q
+);
+  always_ff@(posedge clk,posedge reset)
+    if (reset)
+      q <= 4'b0;
+    else if (en)
+      q <= d;
+endmodule","A. reset = 1;
+en = 0;
+d = 0;
+#15;
+#20 reset = 0;
+#20 en = 1;  d = 4;
+#20 en = 1;  d = 4;
+#20 en = 1;  d = 4;
+#20 en = 0;  d = 1;
+#20 en = 0;  d = 1;
+#20 en = 0;  d = 1;
+#20 en = 1;  d = 9;
+#20 en = 0;  d = 9;
+#20 en = 0;  d = 9;
+#20 en = 1;  d = 1;","This stimulus releases reset at 35 ns, but the diagram shows reset released at 55 ns.",True,Requires missing timing diagram/plot from source document; excluded from practice until the visual is supplied.
+L07a,70,1,"The SystemVerilog module below was simulated, producing the timing diagram shown. Which testbench stimulus produced it? The diagram shows the clock, reset and the module's outputs; the other inputs are not drawn, so work out what each stimulus would make the outputs do.
+
+
+module dut(
+  input  logic       clk,reset,en,
+  input  logic [3:0] d,
+  output logic [3:0] q
+);
+  always_ff@(posedge clk,posedge reset)
+    if (reset)
+      q <= 4'b0;
+    else if (en)
+      q <= d;
+endmodule","D. reset = 1;
+en = 0;
+d = 0;
+#15;
+#40 reset = 0;
+#20 en = 1;  d = 7;
+#20 en = 0;  d = 7;
+#20 en = 0;  d = 7;
+#20 en = 0;  d = 0;
+#20 en = 1;  d = 0;
+#20 en = 1;  d = 0;
+#20 en = 0;  d = 11;
+#20 en = 1;  d = 11;
+#20 en = 0;  d = 11;
+#20 en = 1;  d = 8;","Correct: This is the stimulus that produces the diagram. Starting from en = 0 and d = 0, it releases reset at 55 ns and then sets en to 1, 0, 0, 0, 1, 1, 0, 1, 0, 1; sets d to 7, 7, 7, 0, 0, 0, 11, 11, 11, 8, one step per line. Traced through the module, it gives exactly the output rows drawn: for example, q changes to 7 at 90 ns. Each of the other stimuli makes the diagram different somewhere, either in when reset is released or in what an output does.",True,"Source awarded full credit to the selected answer, but this question requires its missing timing diagram/plot; excluded from practice until the visual is supplied."
+L09,27,1,"The SystemVerilog module below was simulated, producing the timing diagram shown. Which testbench stimulus produced it? The diagram shows the clock and the module's outputs; the other inputs are not drawn, so work out what each stimulus would make the outputs do.
+
+
+module dut(
+  input  logic clk,d,
+  output logic q
+);
+  logic n1;
+  always_ff@(posedge clk)
+    begin
+      n1 <= d;
+      q  <= n1;
+    end
+endmodule","C. d = 0;
+#15;
+#20 d = 1;
+#20 d = 1;
+#20 d = 1;
+#20 d = 0;
+#20 d = 0;
+#20 d = 0;
+#20 d = 1;
+#20 d = 0;
+#20 d = 0;
+#20 d = 1;","Correct: This is the stimulus that produces the diagram. It sets d to 0, 1, 1, 1, 0, 0, 0, 1, 0, 0, 1, one step per line. Traced through the module, it gives exactly the output rows drawn: for example, q changes to 0 at 130 ns. Each of the other stimuli makes the diagram different somewhere, in what an output does.",True,"Source awarded full credit to the selected answer, but this question requires its missing timing diagram/plot; excluded from practice until the visual is supplied."
+L09,28,1,"The SystemVerilog module below was simulated, producing the timing diagram shown. Which testbench stimulus produced it? The diagram shows the clock and the module's outputs; the other inputs are not drawn, so work out what each stimulus would make the outputs do.
+
+
+module dut(
+  input  logic clk,d,
+  output logic q
+);
+  logic n1;
+  always_ff@(posedge clk)
+    begin
+      n1 <= d;
+      q  <= n1;
+    end
+endmodule","B. d = 0;
+#15;
+#20 d = 1;
+#20 d = 0;
+#20 d = 0;
+#20 d = 0;
+#20 d = 1;
+#20 d = 1;
+#20 d = 0;
+#20 d = 1;
+#20 d = 0;
+#20 d = 1;","Correct: This is the stimulus that produces the diagram. It sets d to 0, 1, 0, 0, 0, 1, 1, 0, 1, 0, 1, one step per line. Traced through the module, it gives exactly the output rows drawn: for example, q changes to 0 at 190 ns. Each of the other stimuli makes the diagram different somewhere, in what an output does.",True,"Source awarded full credit to the selected answer, but this question requires its missing timing diagram/plot; excluded from practice until the visual is supplied."
+L09,29,1,"The SystemVerilog module below was simulated, producing the timing diagram shown. Which testbench stimulus produced it? The diagram shows the clock and the module's outputs; the other inputs are not drawn, so work out what each stimulus would make the outputs do.
+
+
+module dut(input  logic clk,
+               input  logic d,
+               output logic q);
+  logic n1;
+  always_ff @(posedge clk)
+    begin
+      n1 = d;
+      q = n1;
+    end
+endmodule","D. d = 0;
+#15;
+#20 d = 1;
+#20 d = 1;
+#20 d = 1;
+#20 d = 0;
+#20 d = 0;
+#20 d = 0;
+#20 d = 1;
+#20 d = 0;
+#20 d = 0;
+#20 d = 1;","Correct: This is the stimulus that produces the diagram. It sets d to 0, 1, 1, 1, 0, 0, 0, 1, 0, 0, 1, one step per line. Traced through the module, it gives exactly the output rows drawn: for example, q changes to 0 at 110 ns. Each of the other stimuli makes the diagram different somewhere, in what an output does.",True,"Source awarded full credit to the selected answer, but this question requires its missing timing diagram/plot; excluded from practice until the visual is supplied."
+L09,30,,"The SystemVerilog module below was simulated, producing the timing diagram shown. Which testbench stimulus produced it? The diagram shows the clock and the module's outputs; the other inputs are not drawn, so work out what each stimulus would make the outputs do.
+
+
+module dut(input  logic clk,
+               input  logic d,
+               output logic q);
+  logic n1;
+  always_ff @(posedge clk)
+    begin
+      n1 = d;
+      q = n1;
+    end
+endmodule","A. d = 0;
+#15;
+#20 d = 1;
+#20 d = 0;
+#20 d = 1;
+#20 d = 0;
+#20 d = 1;
+#20 d = 1;
+#20 d = 0;
+#20 d = 0;
+#20 d = 0;
+#20 d = 1;","With this stimulus, q would be 1 at 100 ns, but the diagram shows 0.",True,Requires missing timing diagram/plot from source document; excluded from practice until the visual is supplied.
+L09,31,,"The SystemVerilog module below was simulated, producing the timing diagram shown. Which testbench stimulus produced it? The diagram shows the module's outputs; the inputs are not drawn, so work out what each stimulus would make the outputs do.
+
+
+module dut (
+  input  logic a, b, cin,
+  output logic s, cout
+);
+  logic p, g;
+  always_comb
+    begin
+      p <= a ^ b;
+      g <= a & b;
+      s <= p ^ cin;
+      cout <= g | (p & cin);
+    end
+endmodule","E. a = 0;
+b = 0;
+cin = 0;
+#15;
+#20 a = 0;  b = 0;  cin = 1;
+#20 a = 0;  b = 0;  cin = 0;
+#20 a = 0;  b = 0;  cin = 1;
+#20 a = 1;  b = 1;  cin = 0;
+#20 a = 1;  b = 0;  cin = 1;
+#20 a = 1;  b = 0;  cin = 0;
+#20 a = 0;  b = 1;  cin = 1;
+#20 a = 1;  b = 1;  cin = 1;
+#20 a = 1;  b = 1;  cin = 1;
+#20 a = 0;  b = 0;  cin = 1;","With this stimulus, s would be 1 at 145 ns, but the diagram shows 0.",True,Requires missing timing diagram/plot from source document; excluded from practice until the visual is supplied.
+L09,32,1,"The SystemVerilog module below was simulated, producing the timing diagram shown. Which testbench stimulus produced it? The diagram shows the module's outputs; the inputs are not drawn, so work out what each stimulus would make the outputs do.
+
+
+module dut (
+  input  logic a, b, cin,
+  output logic s, cout
+);
+  logic p, g;
+  always_comb
+    begin
+      p <= a ^ b;
+      g <= a & b;
+      s <= p ^ cin;
+      cout <= g | (p & cin);
+    end
+endmodule","D. a = 0;
+b = 0;
+cin = 0;
+#15;
+#20 a = 1;  b = 0;  cin = 0;
+#20 a = 0;  b = 0;  cin = 0;
+#20 a = 0;  b = 0;  cin = 0;
+#20 a = 0;  b = 1;  cin = 1;
+#20 a = 1;  b = 1;  cin = 1;
+#20 a = 1;  b = 1;  cin = 0;
+#20 a = 0;  b = 1;  cin = 0;
+#20 a = 1;  b = 1;  cin = 1;
+#20 a = 0;  b = 0;  cin = 1;
+#20 a = 1;  b = 0;  cin = 0;","Correct: This is the stimulus that produces the diagram. It sets a to 0, 1, 0, 0, 0, 1, 1, 0, 1, 0, 1, one step per line. Traced through the module, it gives exactly the output rows drawn: for example, s changes to 1 at 55 ns. Each of the other stimuli makes the diagram different somewhere, in what an output does.",True,"Source awarded full credit to the selected answer, but this question requires its missing timing diagram/plot; excluded from practice until the visual is supplied."
+L010,33,,"The SystemVerilog module below was simulated, producing the timing diagram shown. Which testbench stimulus produced it? The diagram shows the clock, reset and the module's outputs; the other inputs are not drawn, so work out what each stimulus would make the outputs do.
+
+
+module dut (
+  input  logic clk,
+  input  logic reset,
+  input  logic a,
+  output logic y
+);
+  logic a_delayed;
+  always_ff @(posedge clk)
+    if (reset) a_delayed <= 1'b0;
+    else       a_delayed <= a;
+  assign y = a & ~a_delayed;
+endmodule","A. reset = 1;
+a = 0;
+#15;
+#20 reset = 0;
+#20 a = 1;
+#20 a = 1;
+#20 a = 1;
+#20 a = 0;
+#20 a = 0;
+#20 a = 0;
+#20 a = 1;
+#20 a = 0;
+#20 a = 0;
+#20 a = 1;","This stimulus releases reset at 35 ns, but the diagram shows reset released at 55 ns.",True,Requires missing timing diagram/plot from source document; excluded from practice until the visual is supplied.
+L010,34,1,"The SystemVerilog module below was simulated, producing the timing diagram shown. Which testbench stimulus produced it? The diagram shows the clock, reset and the module's outputs; the other inputs are not drawn, so work out what each stimulus would make the outputs do.
+
+
+module dut (
+  input  logic clk,
+  input  logic reset,
+  input  logic a,
+  output logic y
+);
+  logic a_delayed;
+  always_ff @(posedge clk)
+    if (reset) a_delayed <= 1'b0;
+    else       a_delayed <= a;
+  assign y = a & ~a_delayed;
+endmodule","A. reset = 1;
+a = 0;
+#15;
+#40 reset = 0;
+#20 a = 1;
+#20 a = 0;
+#20 a = 0;
+#20 a = 0;
+#20 a = 1;
+#20 a = 1;
+#20 a = 0;
+#20 a = 1;
+#20 a = 0;
+#20 a = 1;","Correct: This is the stimulus that produces the diagram. Starting from a = 0, it releases reset at 55 ns and then sets a to 1, 0, 0, 0, 1, 1, 0, 1, 0, 1, one step per line. Traced through the module, it gives exactly the output rows drawn: for example, y changes to 1 at 155 ns, which none of the other stimuli does. Each of the other stimuli makes the diagram different somewhere, either in when reset is released or in what an output does.",True,"Source awarded full credit to the selected answer, but this question requires its missing timing diagram/plot; excluded from practice until the visual is supplied."
+L010,35,,"The SystemVerilog module below was simulated, producing the timing diagram shown. Which testbench stimulus produced it? The diagram shows the clock, reset and the module's outputs; the other inputs are not drawn, so work out what each stimulus would make the outputs do.
+
+
+module dut (
+  input  logic clk,
+  input  logic reset,
+  input  logic a,
+  output logic y
+);
+  logic [1:0] state, nextstate;
+  always_ff @(posedge clk)
+    if (reset) state <= 2'b00;
+    else       state <= nextstate;
+  always_comb
+    case (state)
+      2'b00: nextstate = a ? 2'b01 : 2'b00;
+      2'b01: nextstate = a ? 2'b01 : 2'b10;
+      2'b10: nextstate = a ? 2'b11 : 2'b00;
+      2'b11: nextstate = a ? 2'b01 : 2'b10;
+      default: nextstate = 2'b00;
+    endcase
+  assign y = (state == 2'b11);
+endmodule","A. reset = 1;
+a = 0;
+#15;
+#40 reset = 0;
+#20 a = 0;
+#20 a = 1;
+#20 a = 1;
+#20 a = 1;
+#20 a = 0;
+#20 a = 0;
+#20 a = 1;
+#20 a = 0;
+#20 a = 1;
+#20 a = 0;","With this stimulus, y would be 1 at 260 ns, but the diagram shows 0.",True,Requires missing timing diagram/plot from source document; excluded from practice until the visual is supplied.
+L010,36,,"The SystemVerilog module below was simulated, producing the timing diagram shown. Which testbench stimulus produced it? The diagram shows the clock, reset and the module's outputs; the other inputs are not drawn, so work out what each stimulus would make the outputs do.
+
+
+module dut (
+  input  logic clk,
+  input  logic reset,
+  input  logic a,
+  output logic y
+);
+  logic [1:0] state, nextstate;
+  always_ff @(posedge clk)
+    if (reset) state <= 2'b00;
+    else       state <= nextstate;
+  always_comb
+    case (state)
+      2'b00: nextstate = a ? 2'b01 : 2'b00;
+      2'b01: nextstate = a ? 2'b01 : 2'b10;
+      2'b10: nextstate = a ? 2'b11 : 2'b00;
+      2'b11: nextstate = a ? 2'b01 : 2'b10;
+      default: nextstate = 2'b00;
+    endcase
+  assign y = (state == 2'b11);
+endmodule","A. reset = 1;
+a = 0;
+#15;
+#20 reset = 0;
+#20 a = 1;
+#20 a = 0;
+#20 a = 1;
+#20 a = 0;
+#20 a = 1;
+#20 a = 1;
+#20 a = 0;
+#20 a = 1;
+#20 a = 0;
+#20 a = 0;","This stimulus releases reset at 35 ns, but the diagram shows reset released at 55 ns.",True,Requires missing timing diagram/plot from source document; excluded from practice until the visual is supplied.
+L010,37,,"The SystemVerilog module below was simulated, producing the timing diagram shown. Which testbench stimulus produced it? The diagram shows the clock, reset and the module's outputs; the other inputs are not drawn, so work out what each stimulus would make the outputs do.
+
+
+module dut (
+  input  logic       clk,
+  input  logic       reset,
+  input  logic       up,
+  input  logic       en,
+  output logic [3:0] q
+);
+  always_ff @(posedge clk)
+    if (reset)   q <= 4'b0000;
+    else if (en) q <= up ? q + 1 : q - 1;
+endmodule","A. reset = 1;
+up = 0;
+en = 0;
+#15;
+#20 reset = 0;
+#20 up = 1;  en = 0;
+#20 up = 1;  en = 0;
+#20 up = 1;  en = 0;
+#20 up = 0;  en = 1;
+#20 up = 0;  en = 0;
+#20 up = 0;  en = 0;
+#20 up = 1;  en = 1;
+#20 up = 0;  en = 1;
+#20 up = 0;  en = 1;
+#20 up = 1;  en = 0;","This stimulus releases reset at 35 ns, but the diagram shows reset released at 55 ns.",True,Requires missing timing diagram/plot from source document; excluded from practice until the visual is supplied.
+L010,38,,"The SystemVerilog module below was simulated, producing the timing diagram shown. Which testbench stimulus produced it? The diagram shows the clock, reset and the module's outputs; the other inputs are not drawn, so work out what each stimulus would make the outputs do.
+
+
+module dut (
+  input  logic       clk,
+  input  logic       reset,
+  input  logic       up,
+  input  logic       en,
+  output logic [3:0] q
+);
+  always_ff @(posedge clk)
+    if (reset)   q <= 4'b0000;
+    else if (en) q <= up ? q + 1 : q - 1;
+endmodule","A. reset = 1;
+up = 0;
+en = 0;
+#15;
+#40 reset = 0;
+#20 up = 0;  en = 0;
+#20 up = 1;  en = 0;
+#20 up = 1;  en = 0;
+#20 up = 1;  en = 1;
+#20 up = 0;  en = 1;
+#20 up = 0;  en = 1;
+#20 up = 1;  en = 1;
+#20 up = 0;  en = 1;
+#20 up = 1;  en = 0;
+#20 up = 0;  en = 0;","With this stimulus, q would be 1 at 160 ns, but the diagram shows 15 (0xF).",True,Requires missing timing diagram/plot from source document; excluded from practice until the visual is supplied.
+L010,39,,"The SystemVerilog module below was simulated, producing the timing diagram shown. Which testbench stimulus produced it? The diagram shows the clock, reset and the module's outputs; the other inputs are not drawn, so work out what each stimulus would make the outputs do.
+
+
+module dut (
+  input  logic       clk,
+  input  logic       reset,
+  input  logic       load,
+  input  logic       sin,
+  input  logic [3:0] d,
+  output logic [3:0] q
+);
+  always_ff @(posedge clk)
+    if (reset)     q <= 4'b0000;
+    else if (load) q <= d;
+    else           q <= {q[2:0], sin};
+endmodule","A. reset = 1;
+load = 0;
+sin = 0;
+d = 0;
+#15;
+#20 reset = 0;
+#20 load = 1;  sin = 0;  d = 2;
+#20 load = 1;  sin = 0;  d = 2;
+#20 load = 1;  sin = 0;  d = 2;
+#20 load = 0;  sin = 1;  d = 10;
+#20 load = 0;  sin = 0;  d = 10;
+#20 load = 0;  sin = 0;  d = 10;
+#20 load = 1;  sin = 1;  d = 5;
+#20 load = 0;  sin = 1;  d = 5;
+#20 load = 0;  sin = 1;  d = 5;
+#20 load = 1;  sin = 0;  d = 14;","This stimulus releases reset at 35 ns, but the diagram shows reset released at 55 ns.",True,Requires missing timing diagram/plot from source document; excluded from practice until the visual is supplied.
+L010,40,1,"The SystemVerilog module below was simulated, producing the timing diagram shown. Which testbench stimulus produced it? The diagram shows the clock, reset and the module's outputs; the other inputs are not drawn, so work out what each stimulus would make the outputs do.
+
+
+module dut (
+  input  logic       clk,
+  input  logic       reset,
+  input  logic       load,
+  input  logic       sin,
+  input  logic [3:0] d,
+  output logic [3:0] q
+);
+  always_ff @(posedge clk)
+    if (reset)     q <= 4'b0000;
+    else if (load) q <= d;
+    else           q <= {q[2:0], sin};
+endmodule","A. reset = 1;
+load = 0;
+sin = 0;
+d = 0;
+#15;
+#40 reset = 0;
+#20 load = 1;  sin = 0;  d = 5;
+#20 load = 0;  sin = 0;  d = 5;
+#20 load = 0;  sin = 0;  d = 5;
+#20 load = 0;  sin = 1;  d = 0;
+#20 load = 1;  sin = 1;  d = 0;
+#20 load = 1;  sin = 1;  d = 0;
+#20 load = 0;  sin = 1;  d = 14;
+#20 load = 1;  sin = 1;  d = 14;
+#20 load = 0;  sin = 0;  d = 14;
+#20 load = 1;  sin = 0;  d = 8;","Correct: This is the stimulus that produces the diagram. Starting from load = 0 and sin = 0 and d = 0, it releases reset at 55 ns and then sets load to 1, 0, 0, 0, 1, 1, 0, 1, 0, 1; sets sin to 0, 0, 0, 1, 1, 1, 1, 1, 0, 0; sets d to 5, 5, 5, 0, 0, 0, 14, 14, 14, 8, one step per line. Traced through the module, it gives exactly the output rows drawn: for example, q changes to 10 (0xA) at 110 ns, which none of the other stimuli does. Each of the other stimuli makes the diagram different somewhere, either in when reset is released or in what an output does.",True,"Source awarded full credit to the selected answer, but this question requires its missing timing diagram/plot; excluded from practice until the visual is supplied."
+L12,85,,"The SystemVerilog module below is simulated with the testbench that follows it. Which timing diagram shows the resulting waveform? Each diagram begins at 40 ns, 15 ns before reset is released.
+
+
+module dut(
+    input  logic clk,
+    input  logic reset,
+    output logic q
+);
+  (* fsm_encoding = ""one-hot"" *)
+  typedef enum logic [2:0] {S0, S1, S2} statetype;
+  statetype state, nextstate;
+  always_ff @(posedge clk or posedge reset)
+    if (reset) state <= S0;
+    else       state <= nextstate;
+  always_comb
+    case (state)
+      S0:      nextstate = S1;
+      S1:      nextstate = S2;
+      S2:      nextstate = S0;
+      default: nextstate = S0;
+    endcase
+  assign q = (state == S0);
+endmodule
+Testbench:
+
+
+`timescale 1ns/1ps
+module dut_tb();
+  logic clk;
+  logic reset;
+  logic q;
+  dut UUT(.*);
+  initial clk = 0;
+  always #10 clk = ~clk;
+  initial begin
+    reset = 1;
+    #15;
+    #40 reset = 0;
+    #160;
+    $finish;
+  end
+endmodule",D. ,"Here q is low while reset holds the machine in S0, and each high pulse comes one clock period before the machine returns to S0. That happens if the output is decoded as state == S2 instead of state == S0: the machine still steps S0, S1, S2, but q marks S2.",True,Answer choices are image-based and were not present in the pasted text; excluded until the original choice images are supplied.
+L12,86,,"The SystemVerilog module below is simulated with the testbench that follows it. Which timing diagram shows the resulting waveform? Each diagram begins at 40 ns, 15 ns before reset is released.
+
+
+module dut(
+  input  logic clk,reset,a,
+  output logic y);
+  typedef enum logic [1:0] {S0,S1,S2} statetype;
+  statetype state,nextstate;
+  always_ff@(posedge clk,posedge reset)
+    if(reset) state <= S0;
+    else      state <= nextstate;
+  always_comb
+    case (state)
+      S0: if(a) nextstate = S0;
+          else  nextstate = S1;
+      S1: if(a) nextstate = S2;
+          else  nextstate = S1;
+      S2: if(a) nextstate = S0;
+          else  nextstate = S1;
+      default:  nextstate = S0;
+    endcase
+    assign y = (state == S2);
+endmodule
+Testbench:
+
+
+`timescale 1ns/1ps
+module dut_tb();
+  logic clk;
+  logic reset;
+  logic a;
+  logic y;
+  dut UUT(.*);
+  initial clk = 0;
+  always #10 clk = ~clk;
+  initial begin
+    reset = 1; a = 0;
+    #15;
+    #40 reset = 0;
+    #20 a = 0;
+    #20 a = 1;
+    #20 a = 1;
+    #20 a = 1;
+    #20 a = 1;
+    #20 a = 0;
+    #20 a = 1;
+    #20 a = 0;
+    #20 a = 1;
+    #20 a = 1;
+    #40;
+    $finish;
+  end
+endmodule",D. ,"Here the first pulse comes one clock period late, at the second rising edge after a rises; the later pulses are where they should be. That happens if the S0 branch is written if (!a) nextstate = S0;: from S0 the machine then moves to S1 on a 1 instead of a 0, so after reset it needs an extra edge with a = 1 before it can reach S2.",True,Answer choices are image-based and were not present in the pasted text; excluded until the original choice images are supplied.
+L12,87,,"The SystemVerilog module below is simulated with the testbench that follows it. Which timing diagram shows the resulting waveform? Each diagram begins at 40 ns, 15 ns before reset is released.
+
+
+module dut(
+  input  logic clk,reset,a,
+  output logic y);
+  typedef enum logic [1:0] {S0,S1,S2} statetype;
+  statetype state,nextstate;
+  always_ff@(posedge clk,posedge reset)
+    if(reset) state <= S0;
+    else      state <= nextstate;
+  always_comb
+    case (state)
+      S0: if(a) nextstate = S0;
+          else  nextstate = S1;
+      S1: if(a) nextstate = S2;
+          else  nextstate = S1;
+      S2: if(a) nextstate = S0;
+          else  nextstate = S1;
+      default:  nextstate = S0;
+    endcase
+    assign y = (state == S2);
+endmodule
+Testbench:
+
+
+`timescale 1ns/1ps
+module dut_tb();
+  logic clk;
+  logic reset;
+  logic a;
+  logic y;
+  dut UUT(.*);
+  initial clk = 0;
+  always #10 clk = ~clk;
+  initial begin
+    reset = 1; a = 0;
+    #15;
+    #40 reset = 0;
+    #20 a = 1;
+    #20 a = 0;
+    #20 a = 1;
+    #20 a = 0;
+    #20 a = 1;
+    #20 a = 0;
+    #20 a = 0;
+    #20 a = 1;
+    #20 a = 1;
+    #20 a = 1;
+    #40;
+    $finish;
+  end
+endmodule",A. ,"Here the first rise of a produces no pulse, and there is an extra pulse at the end while a is held at 1. That happens if the S0 branch is written if (!a) nextstate = S0;: from S0 the machine then moves on a 1 instead of a 0, so it takes a different path through the states and its pulses no longer mark the 0-then-1 pattern.",True,Answer choices are image-based and were not present in the pasted text; excluded until the original choice images are supplied.
+L12,88,,"The SystemVerilog module below was simulated, producing the timing diagram shown. Which testbench stimulus produced it? The diagram shows the clock, reset and the module's outputs; the other inputs are not drawn, so work out what each stimulus would make the outputs do.
+
+
+module dut(
+  input  logic clk,reset,a,
+  output logic y);
+  typedef enum logic [1:0] {S0,S1,S2} statetype;
+  statetype state,nextstate;
+  always_ff@(posedge clk,posedge reset)
+    if(reset) state <= S0;
+    else      state <= nextstate;
+  always_comb
+    case (state)
+      S0: if(a) nextstate = S0;
+          else  nextstate = S1;
+      S1: if(a) nextstate = S2;
+          else  nextstate = S1;
+      S2: if(a) nextstate = S0;
+          else  nextstate = S1;
+      default:  nextstate = S0;
+    endcase
+    assign y = (state == S2);
+endmodule","A. reset = 1;
+a = 0;
+#15;
+#20 reset = 0;
+#20 a = 1;
+#20 a = 1;
+#20 a = 1;
+#20 a = 0;
+#20 a = 0;
+#20 a = 0;
+#20 a = 1;
+#20 a = 0;
+#20 a = 0;
+#20 a = 1;","This stimulus releases reset at 35 ns, but the diagram shows reset released at 55 ns.",True,Requires missing timing diagram/plot from source document; excluded from practice until the visual is supplied.
+L12,89,,"The SystemVerilog module below was simulated, producing the timing diagram shown. Which testbench stimulus produced it? The diagram shows the clock, reset and the module's outputs; the other inputs are not drawn, so work out what each stimulus would make the outputs do.
+
+
+module dut(
+  input  logic clk,reset,a,
+  output logic y);
+  typedef enum logic [1:0] {S0,S1,S2} statetype;
+  statetype state,nextstate;
+  always_ff@(posedge clk,posedge reset)
+    if(reset) state <= S0;
+    else      state <= nextstate;
+  always_comb
+    case (state)
+      S0: if(a) nextstate = S0;
+          else  nextstate = S1;
+      S1: if(a) nextstate = S2;
+          else  nextstate = S1;
+      S2: if(a) nextstate = S0;
+          else  nextstate = S1;
+      default:  nextstate = S0;
+    endcase
+    assign y = (state == S2);
+endmodule","D. reset = 1;
+a = 0;
+#15;
+#60 reset = 0;
+#20 a = 1;
+#20 a = 0;
+#20 a = 0;
+#20 a = 0;
+#20 a = 1;
+#20 a = 1;
+#20 a = 0;
+#20 a = 1;
+#20 a = 0;
+#20 a = 1;","This stimulus releases reset at 75 ns, but the diagram shows reset released at 55 ns.",True,Requires missing timing diagram/plot from source document; excluded from practice until the visual is supplied.
+L12,90,,"The SystemVerilog module below was simulated, producing the timing diagram shown. Which testbench stimulus produced it? The diagram shows the clock, reset and the module's outputs; the other inputs are not drawn, so work out what each stimulus would make the outputs do.
+
+
+module dut(
+  input  logic clk,reset,a,
+  output logic y);
+  typedef enum logic {S0,S1} statetype;
+  statetype state,nextstate;
+  always_ff@(posedge clk,posedge reset)
+    if(reset) state <= S0;
+    else      state <= nextstate;
+  always_comb
+    case (state)
+      S0: if(a) nextstate = S0;
+          else  nextstate = S1;
+      S1: if(a) nextstate = S0;
+          else  nextstate = S1;
+      default:  nextstate = S0;
+    endcase
+    assign y = (a & state == S1);
+endmodule","B. reset = 1;
+a = 0;
+#15;
+#40 reset = 0;
+#20 a = 1;
+#20 a = 1;
+#20 a = 1;
+#20 a = 1;
+#20 a = 1;
+#20 a = 1;
+#20 a = 1;
+#20 a = 1;
+#20 a = 1;
+#20 a = 1;","With this stimulus, y would be 0 at 202 ns, but the diagram shows 1.",True,Requires missing timing diagram/plot from source document; excluded from practice until the visual is supplied.
+L12,91,1,"The SystemVerilog module below was simulated, producing the timing diagram shown. Which testbench stimulus produced it? The diagram shows the clock, reset and the module's outputs; the other inputs are not drawn, so work out what each stimulus would make the outputs do.
+
+
+module dut(
+  input  logic clk,reset,a,
+  output logic y);
+  typedef enum logic {S0,S1} statetype;
+  statetype state,nextstate;
+  always_ff@(posedge clk,posedge reset)
+    if(reset) state <= S0;
+    else      state <= nextstate;
+  always_comb
+    case (state)
+      S0: if(a) nextstate = S0;
+          else  nextstate = S1;
+      S1: if(a) nextstate = S0;
+          else  nextstate = S1;
+      default:  nextstate = S0;
+    endcase
+    assign y = (a & state == S1);
+endmodule","C. reset = 1;
+a = 0;
+#15;
+#40 reset = 0;
+#20 a = 1;
+#20 a = 0;
+#20 a = 0;
+#20 a = 0;
+#20 a = 1;
+#20 a = 1;
+#20 a = 0;
+#20 a = 1;
+#20 a = 0;
+#20 a = 1;","Correct: This is the stimulus that produces the diagram. Starting from a = 0, it releases reset at 55 ns and then sets a to 1, 0, 0, 0, 1, 1, 0, 1, 0, 1, one step per line. Traced through the module, it gives exactly the output rows drawn: for example, y changes to 1 at 155 ns, which none of the other stimuli does. Each of the other stimuli makes the diagram different somewhere, either in when reset is released or in what an output does.",True,"Source awarded full credit to the selected answer, but this question requires its missing timing diagram/plot; excluded from practice until the visual is supplied."
+L13,65,1,"The SystemVerilog module below was simulated, producing the timing diagram shown. Which testbench stimulus produced it? The diagram shows the clock, reset_n and the module's outputs; the other inputs are not drawn, so work out what each stimulus would make the outputs do.
+
+
+module dut
+ #(parameter clk_freq    = 100,
+             stable_time = 20)
+  (input  logic clk,
+                reset_n,
+                button,
+   output logic result);
+  logic ff1,ff2,ff3;
+  logic ena;
+  logic sclr;
+  localparam int max_count = clk_freq*stable_time/1000;
+  logic [$clog2(max_count):0] count;
+  always_ff @(posedge clk, negedge reset_n)
+    if(!reset_n) begin
+      ff1 <= button;
+      ff2 <= button;
+      ff3 <= button;
+    end
+    else begin
+      ff1 <= button;
+      ff2 <= ff1;
+      if(ena)
+        ff3 <= ff2;
+    end
+  assign result = ff3;
+  assign sclr = ff1 ^ ff2;
+  always_ff @(posedge clk, negedge reset_n)
+    if(!reset_n)
+      count <= 0;
+    else if(sclr)
+        count <= 0;
+    else if (!ena)
+        count <= count + 1;
+  assign ena = (count > max_count) ? 1 : 0;
+endmodule","A. reset_n = 0;
+button = 0;
+#15;
+#40 reset_n = 1;
+#20 button = 0;
+#20 button = 0;
+#20 button = 1;
+#20 button = 1;
+#20 button = 1;
+#20 button = 1;
+#20 button = 1;
+#20 button = 1;
+#20 button = 0;
+#20 button = 1;
+#20 button = 1;
+#20 button = 1;
+#20 button = 1;
+#20 button = 1;
+#20 button = 0;
+#20 button = 0;
+#20 button = 0;
+#20 button = 0;
+#20 button = 0;
+#20 button = 0;","Correct: This is the stimulus that produces the diagram. It sets button to 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, one step per line. Traced through the module, it gives exactly the output rows drawn: for example, result changes to 1 at 230 ns. Each of the other stimuli makes the diagram different somewhere, in what an output does.",True,"Source awarded full credit to the selected answer, but this question requires its missing timing diagram/plot; excluded from practice until the visual is supplied."
+L13,66,,"The SystemVerilog module below was simulated, producing the timing diagram shown. Which testbench stimulus produced it? The diagram shows the clock, reset_n and the module's outputs; the other inputs are not drawn, so work out what each stimulus would make the outputs do.
+
+
+module dut
+ #(parameter clk_freq    = 100,
+             stable_time = 20)
+  (input  logic clk,
+                reset_n,
+                button,
+   output logic result);
+  logic ff1,ff2,ff3;
+  logic ena;
+  logic sclr;
+  localparam int max_count = clk_freq*stable_time/1000;
+  logic [$clog2(max_count):0] count;
+  always_ff @(posedge clk, negedge reset_n)
+    if(!reset_n) begin
+      ff1 <= button;
+      ff2 <= button;
+      ff3 <= button;
+    end
+    else begin
+      ff1 <= button;
+      ff2 <= ff1;
+      if(ena)
+        ff3 <= ff2;
+    end
+  assign result = ff3;
+  assign sclr = ff1 ^ ff2;
+  always_ff @(posedge clk, negedge reset_n)
+    if(!reset_n)
+      count <= 0;
+    else if(sclr)
+        count <= 0;
+    else if (!ena)
+        count <= count + 1;
+  assign ena = (count > max_count) ? 1 : 0;
+endmodule","A. reset_n = 0;
+button = 0;
+#15;
+#40 reset_n = 1;
+#20 button = 0;
+#20 button = 0;
+#20 button = 0;
+#20 button = 1;
+#20 button = 0;
+#20 button = 0;
+#20 button = 0;
+#20 button = 1;
+#20 button = 1;
+#20 button = 1;
+#20 button = 1;
+#20 button = 1;
+#20 button = 1;
+#20 button = 1;
+#20 button = 0;
+#20 button = 1;
+#20 button = 1;
+#20 button = 0;
+#20 button = 0;
+#20 button = 0;","With this stimulus, result would be 0 at 320 ns, but the diagram shows 1.",True,Requires missing timing diagram/plot from source document; excluded from practice until the visual is supplied.
+L13,67,,"The SystemVerilog module below was simulated, producing the timing diagram shown. Which testbench stimulus produced it? The diagram shows the clock and the module's outputs; the other inputs are not drawn, so work out what each stimulus would make the outputs do.
+
+
+module dut #(parameter int DIVIDE = 4) (
+  input  logic clk,
+  input  logic reset,
+  output logic tick
+);
+  logic [3:0] count;
+  always_ff @(posedge clk)
+    if (reset)                   count <= 4'd0;
+    else if (count == DIVIDE - 1) count <= 4'd0;
+    else                          count <= count + 1;
+  assign tick = (count == DIVIDE - 1);
+endmodule","A. reset = 1;
+#15;
+#20 reset = 0;","With this stimulus, tick would be 0 at 110 ns, but the diagram shows 1.",True,Requires missing timing diagram/plot from source document; excluded from practice until the visual is supplied.
+L13,68,1,"The SystemVerilog module below was simulated, producing the timing diagram shown. Which testbench stimulus produced it? The diagram shows the clock, reset and the module's outputs; the other inputs are not drawn, so work out what each stimulus would make the outputs do.
+
+
+module dut (
+  input  logic clk,
+  input  logic reset,
+  input  logic pulse_in,
+  output logic held
+);
+  logic [2:0] count;
+  always_ff @(posedge clk)
+    if (reset)         count <= 3'd0;
+    else if (pulse_in) count <= 3'd5;
+    else if (count != 3'd0) count <= count - 1;
+  assign held = (count != 3'd0);
+endmodule","A. reset = 1;
+pulse_in = 0;
+#15;
+#40 reset = 0;
+#20 pulse_in = 1;
+#20 pulse_in = 1;
+#20 pulse_in = 1;
+#20 pulse_in = 0;
+#20 pulse_in = 0;
+#20 pulse_in = 0;
+#20 pulse_in = 1;
+#20 pulse_in = 0;
+#20 pulse_in = 0;
+#20 pulse_in = 1;","Correct: This is the stimulus that produces the diagram. Starting from pulse_in = 0, it releases reset at 55 ns and then sets pulse_in to 1, 1, 1, 0, 0, 0, 1, 0, 0, 1, one step per line. Traced through the module, it gives exactly the output rows drawn: for example, held changes to 1 at 90 ns. Each of the other stimuli makes the diagram different somewhere, either in when reset is released or in what an output does.",True,"Source awarded full credit to the selected answer, but this question requires its missing timing diagram/plot; excluded from practice until the visual is supplied."
+L13,69,,"The SystemVerilog module below was simulated, producing the timing diagram shown. Which testbench stimulus produced it? The diagram shows the clock, reset and the module's outputs; the other inputs are not drawn, so work out what each stimulus would make the outputs do.
+
+
+module dut (
+  input  logic clk,
+  input  logic reset,
+  input  logic pulse_in,
+  output logic held
+);
+  logic [2:0] count;
+  always_ff @(posedge clk)
+    if (reset)         count <= 3'd0;
+    else if (pulse_in) count <= 3'd5;
+    else if (count != 3'd0) count <= count - 1;
+  assign held = (count != 3'd0);
+endmodule","A. reset = 1;
+pulse_in = 0;
+#15;
+#40 reset = 0;
+#20 pulse_in = 0;
+#20 pulse_in = 1;
+#20 pulse_in = 1;
+#20 pulse_in = 1;
+#20 pulse_in = 0;
+#20 pulse_in = 0;
+#20 pulse_in = 1;
+#20 pulse_in = 0;
+#20 pulse_in = 1;
+#20 pulse_in = 0;","With this stimulus, held would be 0 at 100 ns, but the diagram shows 1.",True,Requires missing timing diagram/plot from source document; excluded from practice until the visual is supplied.
+L15,48,,"The SystemVerilog module below is simulated with the testbench that follows it. Which timing diagram shows the resulting waveform? Each diagram begins at 40 ns, 15 ns before reset is released.
+
+
+module dut
+ #(parameter N=8)
+  (input  logic         clk,reset,
+   output logic [N-1:0] q);
+  always_ff @(posedge clk, posedge reset)
+    if (reset) q <= 0;
+    else       q <= q + 1;
+endmodule
+Testbench:
+
+
+`timescale 1ns/1ps
+module dut_tb();
+  logic clk;
+  logic reset;
+  logic [7:0] q;
+  dut UUT(.*);
+  initial clk = 0;
+  always #10 clk = ~clk;
+  initial begin
+    reset = 1;
+    #15;
+    #40 reset = 0;
+    #160;
+    $finish;
+  end
+endmodule",A. ,"Here q goes 0, 255, 254, 253, ...: it drops by one at each edge, and the first step wraps from 0 to 255 because an 8-bit value below 0 wraps to the top. That is what q <= q - 1 produces; the code has q <= q + 1.",True,Answer choices are image-based and were not present in the pasted text; excluded until the original choice images are supplied.
+L15,49,,"The SystemVerilog module below is simulated with the testbench that follows it. Which timing diagram shows the resulting waveform? Each diagram begins at 40 ns, 15 ns before reset is released.
+
+
+module dut(
+  input  logic       clk,reset,count_en,
+  output logic [7:0] q,
+  output logic       zero);
+  logic        [7:0] count;
+  always_ff @(posedge clk, posedge reset) begin
+    if (reset)
+      count <= 0;
+    else if (count == 8'b1000_0001)
+      count <= 0;
+    else if (count_en)
+      count <= count + 1;
+  end
+  assign    q = count;
+  assign zero = (count == 0) ? 1 : 0;
+endmodule
+Testbench:
+
+
+`timescale 1ns/1ps
+module dut_tb();
+  logic clk;
+  logic reset;
+  logic count_en;
+  logic [7:0] q;
+  logic zero;
+  dut UUT(.*);
+  initial clk = 0;
+  always #10 clk = ~clk;
+  initial begin
+    reset = 1; count_en = 0;
+    #15;
+    #40 reset = 0;
+    #20 count_en = 0;
+    #20 count_en = 1;
+    #20 count_en = 1;
+    #20 count_en = 1;
+    #20 count_en = 1;
+    #20 count_en = 0;
+    #20 count_en = 1;
+    #20 count_en = 0;
+    #20 count_en = 1;
+    #20 count_en = 1;
+    #40;
+    $finish;
+  end
+endmodule",A. ,"Here q goes 0, 255, 254, 253, ...: it drops by one at each enabled edge, and the first step wraps from 0 to 255. That is what count <= count - 1 produces; the code has count <= count + 1.",True,Answer choices are image-based and were not present in the pasted text; excluded until the original choice images are supplied.
+L15,50,,"The SystemVerilog module below is simulated with the testbench that follows it. Which timing diagram shows the resulting waveform? Each diagram begins at 40 ns, 15 ns before reset is released.
+
+
+module dut(
+  input  logic       clk,reset,count_en,
+  output logic [7:0] q,
+  output logic       zero);
+  logic        [7:0] count;
+  always_ff @(posedge clk, posedge reset) begin
+    if (reset)
+      count <= 0;
+    else if (count == 8'b1000_0001)
+      count <= 0;
+    else if (count_en)
+      count <= count + 1;
+  end
+  assign    q = count;
+  assign zero = (count == 0) ? 1 : 0;
+endmodule
+Testbench:
+
+
+`timescale 1ns/1ps
+module dut_tb();
+  logic clk;
+  logic reset;
+  logic count_en;
+  logic [7:0] q;
+  logic zero;
+  dut UUT(.*);
+  initial clk = 0;
+  always #10 clk = ~clk;
+  initial begin
+    reset = 1; count_en = 0;
+    #15;
+    #40 reset = 0;
+    #20 count_en = 1;
+    #20 count_en = 0;
+    #20 count_en = 1;
+    #20 count_en = 0;
+    #20 count_en = 1;
+    #20 count_en = 0;
+    #20 count_en = 0;
+    #20 count_en = 1;
+    #20 count_en = 1;
+    #20 count_en = 1;
+    #40;
+    $finish;
+  end
+endmodule",A. ,"Here q already reads 1 while reset is held and zero never goes high, so every value is one too high: 1, 2, 3, 4, ... 8. That happens if the reset branch is count <= 1 instead of count <= 0.",True,Answer choices are image-based and were not present in the pasted text; excluded until the original choice images are supplied.
+L15,51,,"The SystemVerilog module below was simulated, producing the timing diagram shown. Which testbench stimulus produced it? The diagram shows the clock and the module's outputs; the other inputs are not drawn, so work out what each stimulus would make the outputs do.
+
+
+module dut
+ #(parameter N=8)
+  (input  logic         clk,reset,
+   output logic [N-1:0] q);
+  always_ff @(posedge clk, posedge reset)
+    if (reset) q <= 0;
+    else       q <= q + 1;
+endmodule","A. reset = 1;
+#15;
+#20 reset = 0;","With this stimulus, q would be 5 at 130 ns, but the diagram shows 4.",True,Requires missing timing diagram/plot from source document; excluded from practice until the visual is supplied.
+L15,52,,"The SystemVerilog module below was simulated, producing the timing diagram shown. Which testbench stimulus produced it? The diagram shows the clock, reset and the module's outputs; the other inputs are not drawn, so work out what each stimulus would make the outputs do.
+
+
+module dut
+ #(parameter   N=8)
+  (input  logic         clk,
+                        reset,
+                        load,
+                        sin,
+   input  logic [N-1:0] d,
+   output logic [N-1:0] q,
+   output logic         sout);
+   always_ff @(posedge clk, posedge reset)
+     if      (reset) q <= 0;
+     else if (load)  q <= d;
+     else            q <= {q[N-2:0],sin};
+   assign sout = q[N-1];
+endmodule","A. reset = 1;
+load = 0;
+sin = 0;
+d = 0;
+#15;
+#20 reset = 0;
+#20 load = 1;  sin = 0;  d = 32;
+#20 load = 1;  sin = 0;  d = 32;
+#20 load = 1;  sin = 0;  d = 32;
+#20 load = 0;  sin = 1;  d = 167;
+#20 load = 0;  sin = 0;  d = 167;
+#20 load = 0;  sin = 0;  d = 167;
+#20 load = 1;  sin = 1;  d = 94;
+#20 load = 0;  sin = 1;  d = 94;
+#20 load = 0;  sin = 1;  d = 94;
+#20 load = 1;  sin = 0;  d = 225;","This stimulus releases reset at 35 ns, but the diagram shows reset released at 55 ns.",True,Requires missing timing diagram/plot from source document; excluded from practice until the visual is supplied.
+L15,53,,"The SystemVerilog module below was simulated, producing the timing diagram shown. Which testbench stimulus produced it? The diagram shows the clock, reset and the module's outputs; the other inputs are not drawn, so work out what each stimulus would make the outputs do.
+
+
+module dut
+ #(parameter   N=8)
+  (input  logic         clk,
+                        reset,
+                        load,
+                        sin,
+   input  logic [N-1:0] d,
+   output logic [N-1:0] q,
+   output logic         sout);
+   always_ff @(posedge clk, posedge reset)
+     if      (reset) q <= 0;
+     else if (load)  q <= d;
+     else            q <= {q[N-2:0],sin};
+   assign sout = q[N-1];
+endmodule","A. reset = 1;
+load = 0;
+sin = 0;
+d = 0;
+#15;
+#40 reset = 0;
+#20 load = 1;  sin = 0;  d = 95;
+#20 load = 1;  sin = 0;  d = 95;
+#20 load = 1;  sin = 0;  d = 95;
+#20 load = 1;  sin = 1;  d = 3;
+#20 load = 1;  sin = 1;  d = 3;
+#20 load = 1;  sin = 1;  d = 3;
+#20 load = 1;  sin = 1;  d = 227;
+#20 load = 1;  sin = 1;  d = 227;
+#20 load = 1;  sin = 0;  d = 227;
+#20 load = 1;  sin = 0;  d = 136;","With this stimulus, sout would be 0 at 120 ns, but the diagram shows 1.",True,Requires missing timing diagram/plot from source document; excluded from practice until the visual is supplied.
+L19,2,,During which age did Moore’s Law primarily drive FPGA architecture changes due to increased capacity and demand?,A. Age of Exploration,There is no Age of Exploration in this framework.,False,"The question refers to an “age” framework from the course. The selected “Age of Exploration” is rejected, but the supplied feedback does not identify the intended replacement. Please provide the relevant lecture wording or confirm the intended term."
+Labs 1-3,25,1,"The SystemVerilog module below is simulated with the testbench that follows it. Which timing diagram shows the resulting waveform? Each diagram begins at 40 ns, 15 ns before reset is released.
+
+
+module dut
+ #(parameter clk_freq    = 100,
+             stable_time = 20)
+  (input  logic clk,
+                reset,
+                button,
+   output logic result);
+  logic ff1,ff2,ff3;
+  logic ena;
+  logic sclr;
+  localparam real real_max_count = real'(clk_freq) * real'(stable_time) / 1000.0;
+  localparam int max_count = int'(real_max_count);
+  logic [$clog2(max_count):0] count;
+  always_ff @(posedge clk)
+    if(reset) begin
+      ff1 <= button;
+      ff2 <= button;
+      ff3 <= button;
+    end
+    else begin
+      ff1 <= button;
+      ff2 <= ff1;
+      if(ena)
+        ff3 <= ff2;
+    end
+  assign result = ff3;
+  assign sclr = ff1 ^ ff2;
+  always_ff @(posedge clk)
+    if(reset)
+      count <= 0;
+    else if(sclr)
+        count <= 0;
+    else if (!ena)
+        count <= count + 1;
+  assign ena = (count > max_count) ? 1 : 0;
+endmodule
+Testbench:
+
+
+`timescale 1ns/1ps
+module dut_tb();
+  logic clk;
+  logic reset;
+  logic button;
+  logic result;
+  dut UUT(.*);
+  initial clk = 0;
+  always #10 clk = ~clk;
+  initial begin
+    reset = 1; button = 0;
+    #15;
+    #40 reset = 0;
+    #20 button = 0;
+    #20 button = 1;
+    #20 button = 1;
+    #20 button = 1;
+    #20 button = 1;
+    #20 button = 0;
+    #20 button = 1;
+    #20 button = 0;
+    #20 button = 1;
+    #20 button = 1;
+    #40;
+    $finish;
+  end
+endmodule",E. ,"Correct: max_count = 100 * 20 / 1000 = 2, so ff3 copies ff2 only when count has passed 2, which takes three rising edges with ff1 and ff2 agreeing. The button rises at 95 ns. ff1 and ff2 first agree on 1 at the 130 ns edge, count reaches 3 at the 190 ns edge, and at the 210 ns edge, the sixth after the button rose, ff3 loads ff2's 1, so result goes high. The short low pulses that begin at 175 ns clear count again, so ena stays off while they pass and result ignores them. The button ends high, so result stays high to the end.",True,Answer choices are image-based and were not present in the pasted text; excluded until the original choice images are supplied.
+Labs 1-3,26,,"The SystemVerilog module below is simulated with the testbench that follows it. Which timing diagram shows the resulting waveform? Each diagram begins at 40 ns, 15 ns before reset is released.
+
+
+module dut
+ #(parameter clk_freq    = 100,
+             stable_time = 20)
+  (input  logic clk,
+                reset,
+                button,
+   output logic result);
+  logic ff1,ff2,ff3;
+  logic ena;
+  logic sclr;
+  localparam real real_max_count = real'(clk_freq) * real'(stable_time) / 1000.0;
+  localparam int max_count = int'(real_max_count);
+  logic [$clog2(max_count):0] count;
+  always_ff @(posedge clk)
+    if(reset) begin
+      ff1 <= button;
+      ff2 <= button;
+      ff3 <= button;
+    end
+    else begin
+      ff1 <= button;
+      ff2 <= ff1;
+      if(ena)
+        ff3 <= ff2;
+    end
+  assign result = ff3;
+  assign sclr = ff1 ^ ff2;
+  always_ff @(posedge clk)
+    if(reset)
+      count <= 0;
+    else if(sclr)
+        count <= 0;
+    else if (!ena)
+        count <= count + 1;
+  assign ena = (count > max_count) ? 1 : 0;
+endmodule
+Testbench:
+
+
+`timescale 1ns/1ps
+module dut_tb();
+  logic clk;
+  logic reset;
+  logic button;
+  logic result;
+  dut UUT(.*);
+  initial clk = 0;
+  always #10 clk = ~clk;
+  initial begin
+    reset = 1; button = 0;
+    #15;
+    #40 reset = 0;
+    #20 button = 1;
+    #20 button = 1;
+    #20 button = 1;
+    #20 button = 1;
+    #20 button = 1;
+    #20 button = 1;
+    #20 button = 1;
+    #20 button = 0;
+    #20 button = 0;
+    #20 button = 0;
+    #40;
+    $finish;
+  end
+endmodule",E. ,"Here result follows the button at the very next rising edge, both when it rises and when it falls, with no wait for the button to be stable. That happens when the reset in the flip-flop block is tested as if (!reset): with reset low, that branch runs on every edge and loads ff1, ff2 and ff3 straight from button, bypassing the stability check.",True,Answer choices are image-based and were not present in the pasted text; excluded until the original choice images are supplied.
+Labs 1-3,27,,"The SystemVerilog module below is simulated with the testbench that follows it. Which timing diagram shows the resulting waveform? Each diagram begins at 40 ns, 15 ns before reset is released.
+
+
+module dut (
+  input  logic       clk,
+  input  logic       reset,
+  output logic [3:0] anode
+);
+  logic [1:0] which;
+  always_ff @(posedge clk)
+    if (reset) which <= 2'b00;
+    else       which <= which + 1;
+  always_comb
+    case (which)
+      2'b00: anode = 4'b1110;
+      2'b01: anode = 4'b1101;
+      2'b10: anode = 4'b1011;
+      2'b11: anode = 4'b0111;
+    endcase
+endmodule
+Testbench:
+
+
+`timescale 1ns/1ps
+module dut_tb();
+  logic clk;
+  logic reset;
+  logic [3:0] anode;
+  dut UUT(.*);
+  initial clk = 0;
+  always #10 clk = ~clk;
+  initial begin
+    reset = 1;
+    #15;
+    #40 reset = 0;
+    #160;
+    $finish;
+  end
+endmodule",A. ,"Here anode goes 14, 7, 11, 13, 14: after 1110 comes 0111, so the 0 walks from bit 3 down to bit 0. That is what which <= which - 1 produces, counting which 0, 3, 2, 1; the code adds 1.",True,Answer choices are image-based and were not present in the pasted text; excluded until the original choice images are supplied.
+Labs 1-3,28,,"The SystemVerilog module below was simulated, producing the timing diagram shown. Which testbench stimulus produced it? The diagram shows the clock, reset and the module's outputs; the other inputs are not drawn, so work out what each stimulus would make the outputs do.
+
+
+module dut (
+    input  logic [15:0] reg_in,
+    input  logic        clk,
+    input  logic        reset,
+    input  logic        en,
+    output logic [15:0] reg_out
+);
+    always_ff @(posedge clk) begin
+        if (reset) begin
+            reg_out <= 16'b0;
+        end else if (en) begin
+            reg_out <= reg_in;
+        end
+    end
+endmodule","E. reset = 1;
+reg_in = 0;
+en = 0;
+#15;
+#60 reset = 0;
+#20 reg_in = 51127;  en = 0;
+#20 reg_in = 51127;  en = 1;
+#20 reg_in = 51127;  en = 0;
+#20 reg_in = 51962;  en = 0;
+#20 reg_in = 51962;  en = 1;
+#20 reg_in = 51962;  en = 0;
+#20 reg_in = 17400;  en = 0;
+#20 reg_in = 17400;  en = 0;
+#20 reg_in = 17400;  en = 1;
+#20 reg_in = 23008;  en = 0;","This stimulus releases reset at 75 ns, but the diagram shows reset released at 55 ns.",True,Requires missing timing diagram/plot from source document; excluded from practice until the visual is supplied.
+Labs 1-3,29,,"The SystemVerilog module below was simulated, producing the timing diagram shown. Which testbench stimulus produced it? The diagram shows the clock, reset and the module's outputs; the other inputs are not drawn, so work out what each stimulus would make the outputs do.
+
+
+module dut (
+    input  logic [15:0] reg_in,
+    input  logic        clk,
+    input  logic        reset,
+    input  logic        en,
+    output logic [15:0] reg_out
+);
+    always_ff @(posedge clk) begin
+        if (reset) begin
+            reg_out <= 16'b0;
+        end else if (en) begin
+            reg_out <= reg_in;
+        end
+    end
+endmodule","C. reset = 1;
+reg_in = 0;
+en = 0;
+#15;
+#40 reset = 0;
+#20 reg_in = 4020;  en = 1;
+#20 reg_in = 4020;  en = 0;
+#20 reg_in = 4020;  en = 1;
+#20 reg_in = 4020;  en = 0;
+#20 reg_in = 4020;  en = 1;
+#20 reg_in = 4020;  en = 0;
+#20 reg_in = 4020;  en = 0;
+#20 reg_in = 4020;  en = 0;
+#20 reg_in = 4020;  en = 1;
+#20 reg_in = 4020;  en = 1;","With this stimulus, reg_out would be 4020 (0xFB4) at 240 ns, but the diagram shows 8535 (0x2157).",True,Requires missing timing diagram/plot from source document; excluded from practice until the visual is supplied.
+Labs 1-3,30,,"The SystemVerilog module below was simulated, producing the timing diagram shown. Which testbench stimulus produced it? The diagram shows the clock and the module's outputs; the other inputs are not drawn, so work out what each stimulus would make the outputs do.
+
+
+module dut (
+  input  logic       clk,
+  input  logic       reset,
+  output logic [3:0] anode
+);
+  logic [1:0] which;
+  always_ff @(posedge clk)
+    if (reset) which <= 2'b00;
+    else       which <= which + 1;
+  always_comb
+    case (which)
+      2'b00: anode = 4'b1110;
+      2'b01: anode = 4'b1101;
+      2'b10: anode = 4'b1011;
+      2'b11: anode = 4'b0111;
+    endcase
+endmodule","A. reset = 1;
+#15;
+#20 reset = 0;","With this stimulus, anode would be 13 (0xD) at 130 ns, but the diagram shows 14 (0xE).",True,Requires missing timing diagram/plot from source document; excluded from practice until the visual is supplied.
+Labs 4-6,66,,"The SystemVerilog module below was simulated, producing the timing diagram shown. Which testbench stimulus produced it? The diagram shows the clock, reset and the module's outputs; the other inputs are not drawn, so work out what each stimulus would make the outputs do.
+
+
+module dut #(
+    parameter int WIDTH = 3
+) (
+    input  logic             clk,
+    input  logic             reset,
+    input  logic             enable,
+    input  logic [WIDTH-1:0] duty_cycle,
+    output logic             pwm_out
+);
+    logic [WIDTH-1:0] counter;
+    always_ff @(posedge clk) begin
+        if (reset)
+            counter <= 0;
+        else if (enable)
+            counter <= counter + 1;
+    end
+    always_comb begin
+        if (!enable)
+            pwm_out = 1'b0;
+        else if (duty_cycle == {WIDTH{1'b1}})
+            pwm_out = 1'b1;
+        else if (counter < duty_cycle)
+            pwm_out = 1'b1;
+        else
+            pwm_out = 1'b0;
+    end
+endmodule","A. reset = 1;
+enable = 0;
+duty_cycle = 0;
+#15;
+#20 reset = 0;
+#20 enable = 1;  duty_cycle = 2;
+#20 enable = 1;  duty_cycle = 2;
+#20 enable = 1;  duty_cycle = 2;
+#20 enable = 0;  duty_cycle = 0;
+#20 enable = 0;  duty_cycle = 0;
+#20 enable = 0;  duty_cycle = 0;
+#20 enable = 1;  duty_cycle = 4;
+#20 enable = 0;  duty_cycle = 4;
+#20 enable = 0;  duty_cycle = 4;
+#20 enable = 1;  duty_cycle = 0;","This stimulus releases reset at 35 ns, but the diagram shows reset released at 55 ns.",True,Requires missing timing diagram/plot from source document; excluded from practice until the visual is supplied.
+Labs 4-6,67,,"The SystemVerilog module below was simulated, producing the timing diagram shown. Which testbench stimulus produced it? The diagram shows the clock, reset and the module's outputs; the other inputs are not drawn, so work out what each stimulus would make the outputs do.
+
+
+module dut #(
+    parameter int WIDTH = 3
+) (
+    input  logic             clk,
+    input  logic             reset,
+    input  logic             enable,
+    input  logic [WIDTH-1:0] duty_cycle,
+    output logic             pwm_out
+);
+    logic [WIDTH-1:0] counter;
+    always_ff @(posedge clk) begin
+        if (reset)
+            counter <= 0;
+        else if (enable)
+            counter <= counter + 1;
+    end
+    always_comb begin
+        if (!enable)
+            pwm_out = 1'b0;
+        else if (duty_cycle == {WIDTH{1'b1}})
+            pwm_out = 1'b1;
+        else if (counter < duty_cycle)
+            pwm_out = 1'b1;
+        else
+            pwm_out = 1'b0;
+    end
+endmodule","A. reset = 1;
+enable = 0;
+duty_cycle = 0;
+#15;
+#40 reset = 0;
+#20 enable = 0;  duty_cycle = 3;
+#20 enable = 1;  duty_cycle = 3;
+#20 enable = 1;  duty_cycle = 3;
+#20 enable = 1;  duty_cycle = 0;
+#20 enable = 0;  duty_cycle = 0;
+#20 enable = 0;  duty_cycle = 0;
+#20 enable = 1;  duty_cycle = 5;
+#20 enable = 0;  duty_cycle = 5;
+#20 enable = 1;  duty_cycle = 5;
+#20 enable = 0;  duty_cycle = 4;","With this stimulus, pwm_out would be 1 at 105 ns, but the diagram shows 0.",True,Requires missing timing diagram/plot from source document; excluded from practice until the visual is supplied.
+Labs 4-6,68,,"The SystemVerilog module below was simulated, producing the timing diagram shown. Which testbench stimulus produced it? The diagram shows the clock, reset and the module's outputs; the other inputs are not drawn, so work out what each stimulus would make the outputs do.
+
+
+module dut #(
+    parameter int PERIOD = 4
+) (
+    input  logic clk,
+    input  logic reset,
+    input  logic enable,
+    output logic zero
+);
+    localparam int COUNT_WIDTH = $clog2(PERIOD);
+    logic [COUNT_WIDTH-1:0] count;
+    always_ff @(posedge clk) begin
+        if (reset) begin
+            count <= PERIOD - 1;
+            zero  <= 0;
+        end else if (enable) begin
+            if (count == 0) begin
+                count <= PERIOD - 1;
+                zero  <= 1;
+            end else begin
+                count <= count - 1;
+                zero  <= 0;
+            end
+        end else
+            zero <= 0;
+    end
+endmodule","A. reset = 1;
+enable = 0;
+#15;
+#20 reset = 0;
+#20 enable = 1;
+#20 enable = 1;
+#20 enable = 1;
+#20 enable = 0;
+#20 enable = 0;
+#20 enable = 0;
+#20 enable = 1;
+#20 enable = 0;
+#20 enable = 0;
+#20 enable = 1;","This stimulus releases reset at 35 ns, but the diagram shows reset released at 55 ns.",True,Requires missing timing diagram/plot from source document; excluded from practice until the visual is supplied.
+Labs 4-6,69,1,"The SystemVerilog module below was simulated, producing the timing diagram shown. Which testbench stimulus produced it? The diagram shows the clock, reset and the module's outputs; the other inputs are not drawn, so work out what each stimulus would make the outputs do.
+
+
+module dut #(
+    parameter int PERIOD = 4
+) (
+    input  logic clk,
+    input  logic reset,
+    input  logic enable,
+    output logic zero
+);
+    localparam int COUNT_WIDTH = $clog2(PERIOD);
+    logic [COUNT_WIDTH-1:0] count;
+    always_ff @(posedge clk) begin
+        if (reset) begin
+            count <= PERIOD - 1;
+            zero  <= 0;
+        end else if (enable) begin
+            if (count == 0) begin
+                count <= PERIOD - 1;
+                zero  <= 1;
+            end else begin
+                count <= count - 1;
+                zero  <= 0;
+            end
+        end else
+            zero <= 0;
+    end
+endmodule","A. reset = 1;
+enable = 0;
+#15;
+#40 reset = 0;
+#20 enable = 1;
+#20 enable = 0;
+#20 enable = 0;
+#20 enable = 0;
+#20 enable = 1;
+#20 enable = 1;
+#20 enable = 0;
+#20 enable = 1;
+#20 enable = 0;
+#20 enable = 1;","Correct: This is the stimulus that produces the diagram. Starting from enable = 0, it releases reset at 55 ns and then sets enable to 1, 0, 0, 0, 1, 1, 0, 1, 0, 1, one step per line. Traced through the module, it gives exactly the output rows drawn: for example, zero changes to 1 at 230 ns. Each of the other stimuli makes the diagram different somewhere, either in when reset is released or in what an output does.",True,"Source awarded full credit to the selected answer, but this question requires its missing timing diagram/plot; excluded from practice until the visual is supplied."
+Labs 4-6,70,,"The SystemVerilog module below was simulated, producing the timing diagram shown. Which testbench stimulus produced it? The diagram shows the clock, reset and the module's outputs; the other inputs are not drawn, so work out what each stimulus would make the outputs do.
+
+
+module dut (
+    input  logic clk,
+    input  logic reset,
+    input  logic [1:0] mode_select,
+    output logic pwm_enable,
+    output logic r2r_enable,
+    output logic buzzer_enable
+);
+    typedef enum logic [1:0] {
+        OFF_MODE = 2'b00,
+        PWM_MODE = 2'b01,
+        R2R_MODE = 2'b10,
+        BUZZER_MODE = 2'b11
+    } statetype;
+    statetype current_state, next_state;
+    always_ff @(posedge clk) begin
+        if (reset)
+            current_state <= OFF_MODE;
+        else
+            current_state <= next_state;
+    end
+    always_comb begin
+        next_state = statetype'(mode_select);
+    end
+    always_comb begin
+        pwm_enable = 0;
+        r2r_enable = 0;
+        buzzer_enable = 0;
+        case (current_state)
+            PWM_MODE:    pwm_enable = 1;
+            R2R_MODE:    r2r_enable = 1;
+            BUZZER_MODE: buzzer_enable = 1;
+            OFF_MODE:    ;
+        endcase
+    end
+endmodule","A. reset = 1;
+mode_select = 0;
+#15;
+#20 reset = 0;
+#20 mode_select = 1;
+#20 mode_select = 1;
+#20 mode_select = 1;
+#20 mode_select = 2;
+#20 mode_select = 2;
+#20 mode_select = 2;
+#20 mode_select = 0;
+#20 mode_select = 0;
+#20 mode_select = 0;
+#20 mode_select = 3;","This stimulus releases reset at 35 ns, but the diagram shows reset released at 55 ns.",True,Requires missing timing diagram/plot from source document; excluded from practice until the visual is supplied.
+Labs 4-6,71,,"The SystemVerilog module below was simulated, producing the timing diagram shown. Which testbench stimulus produced it? The diagram shows the clock, reset and the module's outputs; the other inputs are not drawn, so work out what each stimulus would make the outputs do.
+
+
+module dut (
+    input  logic clk,
+    input  logic reset,
+    input  logic [1:0] mode_select,
+    output logic pwm_enable,
+    output logic r2r_enable,
+    output logic buzzer_enable
+);
+    typedef enum logic [1:0] {
+        OFF_MODE = 2'b00,
+        PWM_MODE = 2'b01,
+        R2R_MODE = 2'b10,
+        BUZZER_MODE = 2'b11
+    } statetype;
+    statetype current_state, next_state;
+    always_ff @(posedge clk) begin
+        if (reset)
+            current_state <= OFF_MODE;
+        else
+            current_state <= next_state;
+    end
+    always_comb begin
+        next_state = statetype'(mode_select);
+    end
+    always_comb begin
+        pwm_enable = 0;
+        r2r_enable = 0;
+        buzzer_enable = 0;
+        case (current_state)
+            PWM_MODE:    pwm_enable = 1;
+            R2R_MODE:    r2r_enable = 1;
+            BUZZER_MODE: buzzer_enable = 1;
+            OFF_MODE:    ;
+        endcase
+    end
+endmodule","A. reset = 1;
+mode_select = 0;
+#15;
+#40 reset = 0;
+#20 mode_select = 0;
+#20 mode_select = 0;
+#20 mode_select = 0;
+#20 mode_select = 0;
+#20 mode_select = 0;
+#20 mode_select = 0;
+#20 mode_select = 0;
+#20 mode_select = 0;
+#20 mode_select = 0;
+#20 mode_select = 0;","With this stimulus, r2r_enable would be 0 at 180 ns, but the diagram shows 1.",True,Requires missing timing diagram/plot from source document; excluded from practice until the visual is supplied.

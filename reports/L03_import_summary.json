@@ -1,0 +1,38 @@
+{
+  "quiz_set": "L03",
+  "source_file": "questions for 453(1).txt",
+  "questions_imported": 37,
+  "answer_options_imported": 185,
+  "attempts_at_import": 0,
+  "source_marked_incorrect": 6,
+  "source_selected_option_differs_from_verified_key": 6,
+  "feedback_attached_to_source_selected_options": 37,
+  "all_initial_review_scores": 1,
+  "review_score_initial_rules": {
+    "correct_high": 0,
+    "correct_low": 1,
+    "incorrect_high": 2,
+    "incorrect_low": 1
+  },
+  "subsequent_score_adjustments": {
+    "correct_high": -2,
+    "correct_low": -1,
+    "incorrect_high": 2,
+    "incorrect_low": 1
+  },
+  "foreign_key_check": "passed",
+  "integrity_check": "ok",
+  "notes": [
+    "Only the L03 section was imported; the L02 section was excluded.",
+    "All 37 L03 questions have five answer options.",
+    "No diagrams or plots were present in the extracted L03 text; no image assets were imported.",
+    "Original feedback text is attached only to the source-selected option."
+  ],
+  "score_logic_smoke_tests": "passed",
+  "example_sequence_wrong_high_correct_low_correct_high": [
+    2,
+    1,
+    0
+  ],
+  "read_api_smoke_test": "passed"
+}

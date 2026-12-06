@@ -1,0 +1,175 @@
+{
+  "quiz_sets": 23,
+  "questions_total": 1142,
+  "answer_options_total": 5665,
+  "active_questions": 1081,
+  "inactive_questions": 61,
+  "missing_diagram_questions": 60,
+  "text_questions_needing_clarification": 1,
+  "attempts_preserved": 0,
+  "sets_in_display_order": [
+    {
+      "set_code": "L02",
+      "display_order": 1,
+      "questions": 58,
+      "available": 58,
+      "excluded": 0
+    },
+    {
+      "set_code": "L03",
+      "display_order": 2,
+      "questions": 37,
+      "available": 37,
+      "excluded": 0
+    },
+    {
+      "set_code": "L04 b",
+      "display_order": 3,
+      "questions": 59,
+      "available": 59,
+      "excluded": 0
+    },
+    {
+      "set_code": "L05",
+      "display_order": 4,
+      "questions": 34,
+      "available": 34,
+      "excluded": 0
+    },
+    {
+      "set_code": "L06",
+      "display_order": 5,
+      "questions": 53,
+      "available": 43,
+      "excluded": 10
+    },
+    {
+      "set_code": "L07a",
+      "display_order": 6,
+      "questions": 72,
+      "available": 66,
+      "excluded": 6
+    },
+    {
+      "set_code": "L07b",
+      "display_order": 7,
+      "questions": 30,
+      "available": 30,
+      "excluded": 0
+    },
+    {
+      "set_code": "L08a",
+      "display_order": 8,
+      "questions": 43,
+      "available": 43,
+      "excluded": 0
+    },
+    {
+      "set_code": "L08b",
+      "display_order": 9,
+      "questions": 21,
+      "available": 21,
+      "excluded": 0
+    },
+    {
+      "set_code": "L09",
+      "display_order": 10,
+      "questions": 32,
+      "available": 26,
+      "excluded": 6
+    },
+    {
+      "set_code": "L010",
+      "display_order": 11,
+      "questions": 40,
+      "available": 32,
+      "excluded": 8
+    },
+    {
+      "set_code": "L011",
+      "display_order": 12,
+      "questions": 28,
+      "available": 28,
+      "excluded": 0
+    },
+    {
+      "set_code": "L12",
+      "display_order": 13,
+      "questions": 91,
+      "available": 84,
+      "excluded": 7
+    },
+    {
+      "set_code": "L13",
+      "display_order": 14,
+      "questions": 69,
+      "available": 64,
+      "excluded": 5
+    },
+    {
+      "set_code": "L14",
+      "display_order": 15,
+      "questions": 46,
+      "available": 46,
+      "excluded": 0
+    },
+    {
+      "set_code": "L15",
+      "display_order": 16,
+      "questions": 53,
+      "available": 47,
+      "excluded": 6
+    },
+    {
+      "set_code": "L16",
+      "display_order": 17,
+      "questions": 60,
+      "available": 60,
+      "excluded": 0
+    },
+    {
+      "set_code": "L17",
+      "display_order": 18,
+      "questions": 50,
+      "available": 50,
+      "excluded": 0
+    },
+    {
+      "set_code": "L18",
+      "display_order": 19,
+      "questions": 55,
+      "available": 55,
+      "excluded": 0
+    },
+    {
+      "set_code": "L19",
+      "display_order": 20,
+      "questions": 65,
+      "available": 64,
+      "excluded": 1
+    },
+    {
+      "set_code": "Labs 1-3",
+      "display_order": 21,
+      "questions": 30,
+      "available": 24,
+      "excluded": 6
+    },
+    {
+      "set_code": "Labs 4-6",
+      "display_order": 22,
+      "questions": 71,
+      "available": 65,
+      "excluded": 6
+    },
+    {
+      "set_code": "Design for Final",
+      "display_order": 23,
+      "questions": 45,
+      "available": 45,
+      "excluded": 0
+    }
+  ],
+  "design_for_final_question_count": 45,
+  "design_for_final_reference_pdf": "static/Design_for_final.pdf"
+}
